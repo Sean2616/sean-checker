@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sean Gmail Checker — Cek Status Gmail Aktif, Verify &amp; Disabled Gratis</title>
+  <meta name="description" content="Cek status akun Gmail secara massal tanpa password: deteksi akun Live (Aktif), Verify HP, Disabled (Banned), dan Unregistered dalam hitungan detik." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%23FAAE2B' stroke='%2318181b' stroke-width='5'/%3E%3Cpath d='M36 12L18 36h14l-4 16 18-24H32l4-16z' fill='%2318181b'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f6f1e7;
+      --foreground: #18181b;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+
+    .dot-bg {
+      background-color: #f6f1e7;
+      background-image: radial-gradient(rgba(24, 24, 27, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .brutal-card {
+      border: 2px solid #18181b;
+      box-shadow: 5px 5px 0px 0px #18181b;
+    }
+
+    .brutal-card-sm {
+      border: 2px solid #18181b;
+      box-shadow: 3px 3px 0px 0px #18181b;
+    }
+
+    .brutal-btn {
+      border: 2px solid #18181b;
+      box-shadow: 3px 3px 0px 0px #18181b;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+
+    .brutal-btn:hover:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px 0px #18181b;
+    }
+
+    .brutal-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px 0px #18181b;
+    }
+
+    .brutal-input {
+      background-color: #ffffff;
+      border: 2px solid #18181b;
+      color: #18181b;
+    }
+
+    .brutal-input:focus {
+      outline: none;
+      box-shadow: 3px 3px 0px 0px #18181b;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f6f1e7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #18181b;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="dot-bg min-h-screen flex flex-col justify-between">
+
+  <!-- TOP NAVBAR (Gaya Sean Premium — Bersih untuk Publik) -->
+  <header class="sticky top-0 z-40 bg-[#f6f1e7]/95 backdrop-blur-sm border-b-2 border-zinc-900">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[#FAAE2B] border-2 border-zinc-900 shadow-[2px_2px_0px_0px_#18181b] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-zinc-900" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4 14h7l-2 8 9-12h-7l2-8z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-black text-base sm:text-lg leading-tight text-zinc-900 truncate flex items-center gap-2">
+            <span>Sean Gmail Checker</span>
+            <span id="owner-badge" class="hidden font-mono text-[10px] px-2 py-0.5 rounded-md bg-[#A7F3D0] border border-zinc-900 text-zinc-900">VIP UNLIMITED</span>
+          </div>
+          <div class="font-mono text-[10px] font-bold text-emerald-700 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block animate-pulse"></span>
+            <span class="truncate">FREE GMAIL CHECKER • TANPA PASSWORD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="runDemoSimulation()" title="Lihat contoh hasil cek status Live, Verify, Disabled & Unregistered" class="brutal-btn bg-white px-3 py-2 rounded-xl text-xs font-bold text-zinc-900 inline-flex items-center gap-1.5 cursor-pointer">
+          <span>🧪</span>
+          <span class="hidden sm:inline">Contoh Hasil</span>
+        </button>
+        <button type="button" onclick="clearAll()" class="brutal-btn bg-white px-3 py-2 rounded-xl text-xs font-bold text-zinc-900 inline-flex items-center gap-1.5 cursor-pointer">
+          <span>🗑️</span>
+          <span class="hidden sm:inline">Bersihkan</span>
+        </button>
+        <a href="https://web.disean.my.id/" target="_blank" rel="noreferrer" class="brutal-btn bg-[#FAAE2B] px-3 py-2 rounded-xl text-xs font-black text-zinc-900 inline-flex items-center gap-1.5">
+          <span>Beli Akun Premium</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6 flex-1">
+
+    <!-- HERO BANNER -->
+    <section class="brutal-card rounded-2xl bg-[#FAAE2B] p-5 sm:p-7">
+      <div class="flex flex-wrap items-center gap-2 mb-3.5">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border-2 border-zinc-900 shadow-[2px_2px_0px_0px_#18181b] font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-wide">
+          <span>✨</span> BULK GMAIL &amp; OUTLOOK CHECKER • GRATIS &amp; INSTAN
+        </div>
+        <div id="quota-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#A7F3D0] border-2 border-zinc-900 shadow-[2px_2px_0px_0px_#18181b] font-mono text-[10px] sm:text-[11px] font-black">
+          ⚡ Kuota Gratis: 30 / 30 email jam ini
+        </div>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-black text-zinc-900 leading-tight tracking-tight max-w-3xl">
+        Cek Status Akun Gmail Masih Aktif, Verify, atau Disabled!
+      </h1>
+      <p class="text-xs sm:text-sm font-medium text-zinc-900/85 mt-2 max-w-2xl leading-relaxed">
+        Cukup tempel daftar alamat <code class="font-mono font-bold bg-white/80 px-1.5 py-0.5 rounded border border-zinc-900">email@gmail.com</code> (atau format stok <code class="font-mono font-bold bg-white/80 px-1.5 py-0.5 rounded border border-zinc-900">email:password</code>) tanpa perlu login. Otomatis memisahkan akun <b>Live</b>, <b>Verify HP</b>, <b>Disabled</b>, dan <b>Unregistered</b>.
+      </p>
+
+      <!-- 6 STATUS SUMMARY PILLS -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-5">
+        <div class="brutal-card-sm bg-white rounded-xl px-3 py-2.5">
+          <div class="font-mono text-[9px] sm:text-[10px] font-bold uppercase text-zinc-500">Total Input</div>
+          <div id="stat-total" class="text-base sm:text-lg font-black text-zinc-900">0</div>
+        </div>
+        <div class="brutal-card-sm bg-[#A7F3D0] rounded-xl px-3 py-2.5">
+          <div class="font-mono text-[9px] sm:text-[10px] font-bold uppercase text-emerald-950">🟢 Live (Aktif)</div>
+          <div id="stat-live" class="text-base sm:text-lg font-black text-zinc-900">0</div>
+        </div>
+        <div class="brutal-card-sm bg-[#FDE68A] rounded-xl px-3 py-2.5">
+          <div class="font-mono text-[9px] sm:text-[10px] font-bold uppercase text-amber-950">🟡 Verify HP</div>
+          <div id="stat-verify" class="text-base sm:text-lg font-black text-zinc-900">0</div>
+        </div>
+        <div class="brutal-card-sm bg-[#FCA5A5] rounded-xl px-3 py-2.5">
+          <div class="font-mono text-[9px] sm:text-[10px] font-bold uppercase text-red-950">🔴 Disabled</div>
+          <div id="stat-disabled" class="text-base sm:text-lg font-black text-zinc-900">0</div>
+        </div>
+        <div class="brutal-card-sm bg-zinc-200 rounded-xl px-3 py-2.5">
+          <div class="font-mono text-[9px] sm:text-[10px] font-bold uppercase text-zinc-700">⚪ Unregistered</div>
+          <div id="stat-unregistered" class="text-base sm:text-lg font-black text-zinc-900">0</div>
+        </div>
+        <div class="brutal-card-sm bg-[#C4B5FD] rounded-xl px-3 py-2.5">
+          <div class="font-mono text-[9px] sm:text-[10px] font-bold uppercase text-purple-950">🔁 Invalid / Dup</div>
+          <div id="stat-skipped" class="text-base sm:text-lg font-black text-zinc-900">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE GRID: LEFT INPUT (5 COL) + RIGHT RESULTS (7 COL) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: CLEAN PUBLIC BATCH INPUT -->
+      <div class="lg:col-span-5 brutal-card rounded-2xl bg-white overflow-hidden">
+        <div class="px-4 py-3.5 bg-[#8BD3DD] border-b-2 border-zinc-900 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-white border-2 border-zinc-900 flex items-center justify-center font-black text-sm shrink-0">📥</div>
+            <div>
+              <span id="batch-limit-subtitle" class="font-mono text-[10px] uppercase font-bold text-zinc-800 block">MAKS. 15 AKUN / SEKALI CEK</span>
+              <h2 class="font-black text-sm sm:text-base text-zinc-900 leading-tight">Masukkan Daftar Gmail</h2>
+            </div>
+          </div>
+          <span id="line-counter" class="font-mono px-2.5 py-1 rounded-lg text-[11px] font-black bg-white border-2 border-zinc-900">
+            0 Baris
+          </span>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="stock-input" class="font-mono text-[11px] font-bold text-zinc-700">
+              1 BARIS = 1 EMAIL (ATAU EMAIL:PASS)
+            </label>
+            <label class="brutal-btn bg-[#f6f1e7] px-2.5 py-1 rounded-lg text-[11px] font-bold text-zinc-900 cursor-pointer inline-flex items-center gap-1">
+              <span>📂 Upload .TXT/.CSV</span>
+              <input type="file" id="file-upload" accept=".txt,.csv" onchange="handleFileUpload(event)" class="hidden" />
+            </label>
+          </div>
+
+          <textarea
+            id="stock-input"
+            rows="12"
+            oninput="updateLineCounter()"
+            placeholder="Tempel daftar Gmail di sini (1 baris 1 akun):&#10;contohakun01@gmail.com&#10;contohakun02@gmail.com&#10;stokakun03@gmail.com:PasswordOpsional"
+            class="w-full p-3.5 rounded-xl brutal-input font-mono text-xs leading-relaxed resize-y placeholder:text-zinc-400"
+          ></textarea>
+
+          <div class="p-3 rounded-xl bg-[#f6f1e7] border-2 border-zinc-900 space-y-2">
+            <label class="flex items-start gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="opt-gmail-alias" checked class="mt-0.5 w-4 h-4 accent-zinc-900 shrink-0" />
+              <span class="text-xs font-semibold text-zinc-900 leading-snug">
+                Hapus otomatis baris duplikat &amp; alias titik Gmail
+                <span class="block text-[11px] font-normal text-zinc-600">Cth: <code class="font-mono">a.bcdef@gmail.com</code> dianggap sama dengan <code class="font-mono">abcdef@gmail.com</code></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- ALERT BANNER -->
+          <div id="alert-banner" role="alert" class="hidden p-3 rounded-xl bg-[#FCA5A5] border-2 border-zinc-900 text-xs font-bold text-zinc-900"></div>
+
+          <!-- PROGRESS BAR -->
+          <div id="progress-wrap" class="hidden space-y-1.5">
+            <div class="flex justify-between font-mono text-[11px] font-bold text-zinc-800">
+              <span id="progress-label">Memeriksa status akun...</span>
+              <span id="progress-pct">0 / 0</span>
+            </div>
+            <div class="w-full h-3 bg-white border-2 border-zinc-900 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-[#A7F3D0] transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button
+              id="btn-check"
+              type="button"
+              onclick="startBatchCheck()"
+              class="flex-1 py-3 px-4 rounded-xl brutal-btn bg-[#FAAE2B] text-zinc-900 font-black text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <span>⚡</span>
+              <span id="btn-check-label">Cek Status Gmail Sekarang</span>
+            </button>
+            <button
+              id="btn-stop"
+              type="button"
+              onclick="stopBatchCheck()"
+              class="hidden py-3 px-4 rounded-xl brutal-btn bg-[#FCA5A5] text-zinc-900 font-black text-sm items-center justify-center gap-1.5 cursor-pointer"
+            >
+              ⏹️ Stop
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: STATUS TABS, EXPORT & LIVE RESULTS -->
+      <div class="lg:col-span-7 space-y-4">
+
+        <!-- FILTER TABS & EXPORT ACTIONS -->
+        <div class="brutal-card rounded-2xl bg-white p-4 space-y-3.5">
+          <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto md:flex-wrap no-scrollbar pt-0.5 pb-1 pr-2" role="tablist" aria-label="Filter status akun">
+            <button type="button" onclick="setTab('all')" data-tab="all" class="tab-pill brutal-btn bg-[#FAAE2B] px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-black whitespace-nowrap cursor-pointer">
+              Semua (<span id="tab-count-all">0</span>)
+            </button>
+            <button type="button" onclick="setTab('live')" data-tab="live" class="tab-pill brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+              🟢 Live (<span id="tab-count-live">0</span>)
+            </button>
+            <button type="button" onclick="setTab('verify')" data-tab="verify" class="tab-pill brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+              🟡 Verify (<span id="tab-count-verify">0</span>)
+            </button>
+            <button type="button" onclick="setTab('disabled')" data-tab="disabled" class="tab-pill brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+              🔴 Disabled (<span id="tab-count-disabled">0</span>)
+            </button>
+            <button type="button" onclick="setTab('unregistered')" data-tab="unregistered" class="tab-pill brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+              ⚪ Unregistered (<span id="tab-count-unregistered">0</span>)
+            </button>
+            <button type="button" onclick="setTab('skipped')" data-tab="skipped" class="tab-pill brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer">
+              🔁 Invalid/Dup (<span id="tab-count-skipped">0</span>)
+            </button>
+          </div>
+
+          <!-- COPY & EXPORT BAR -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-dashed border-zinc-200">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="export-mode" class="brutal-input rounded-xl px-2.5 py-2 text-xs font-bold cursor-pointer">
+                <option value="raw">Salin: Baris Utuh</option>
+                <option value="email">Salin: Email Saja</option>
+              </select>
+              <button type="button" onclick="copyByGroup('live')" class="brutal-btn bg-[#A7F3D0] px-3 py-2 rounded-xl text-xs font-black text-zinc-900 cursor-pointer inline-flex items-center gap-1.5">
+                📋 Salin LIVE
+              </button>
+              <button type="button" onclick="copyByGroup('bad')" title="Salin semua akun Disabled, Verify & Unregistered" class="brutal-btn bg-[#FCA5A5] px-3 py-2 rounded-xl text-xs font-bold text-zinc-900 cursor-pointer inline-flex items-center gap-1.5">
+                🚨 Salin Bermasalah
+              </button>
+              <button type="button" onclick="copyByGroup('current')" class="brutal-btn bg-white px-2.5 py-2 rounded-xl text-xs font-bold text-zinc-900 cursor-pointer">
+                📑 Tab Ini
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="keepOnlyLiveInInput()" title="Sisakan hanya akun LIVE di kotak input kiri" class="brutal-btn bg-[#FDE68A] px-2.5 py-2 rounded-xl text-xs font-bold text-zinc-900 cursor-pointer">
+                ✨ Sisakan LIVE
+              </button>
+              <button type="button" onclick="downloadResults('txt')" class="brutal-btn bg-white px-2.5 py-2 rounded-xl text-xs font-bold text-zinc-900 cursor-pointer">
+                ⬇️ .TXT
+              </button>
+              <button type="button" onclick="downloadResults('csv')" class="brutal-btn bg-[#8BD3DD] px-2.5 py-2 rounded-xl text-xs font-bold text-zinc-900 cursor-pointer">
+                📊 .CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- SEARCH & PASSWORD TOGGLE -->
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <input
+                type="text"
+                id="result-search"
+                oninput="renderResults()"
+                placeholder="Cari email atau status..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl brutal-input text-xs font-medium"
+              />
+            </div>
+            <button type="button" id="btn-toggle-pass" onclick="toggleShowPasswords()" title="Tampilkan / sembunyikan password bila ada" class="brutal-btn bg-white px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer inline-flex items-center gap-1.5">
+              <span>👁️</span>
+              <span class="hidden sm:inline">Password</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LIVE RESULTS LIST -->
+        <div class="brutal-card rounded-2xl bg-white overflow-hidden">
+          <div class="px-4 py-3 bg-[#FDE68A] border-b-2 border-zinc-900 flex items-center justify-between gap-2">
+            <span id="result-header-title" class="font-black text-xs sm:text-sm text-zinc-900">
+              📋 Hasil Pengecekan Akun (0 ditampilkan)
+            </span>
+            <span id="check-summary-badge" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-zinc-900 hidden">
+              Selesai
+            </span>
+          </div>
+
+          <div id="results-container" class="max-h-[540px] overflow-y-auto p-3 space-y-2.5">
+            <div class="text-center py-14 px-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#f6f1e7] border-2 border-zinc-900 shadow-[3px_3px_0px_0px_#18181b] mx-auto flex items-center justify-center text-xl mb-3">
+                ⚡
+              </div>
+              <p class="font-black text-sm text-zinc-900">Belum Ada Akun yang Dicek</p>
+              <p class="text-xs text-zinc-600 mt-1 max-w-md mx-auto">
+                Tempel daftar alamat Gmail di kotak sebelah kiri lalu klik <b>⚡ Cek Status Gmail Sekarang</b>, atau klik <b>🧪 Contoh Hasil</b> di kanan atas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM EXPLANATION CARDS -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+      <div class="brutal-card-sm rounded-2xl bg-[#A7F3D0] p-4 flex items-start gap-3 h-full">
+        <span class="w-9 h-9 rounded-xl bg-white border-2 border-zinc-900 flex items-center justify-center text-sm shrink-0">🟢</span>
+        <div>
+          <h3 class="font-black text-sm text-zinc-900">LIVE (Normal)</h3>
+          <p class="text-xs text-zinc-800 mt-1 leading-relaxed">
+            Akun Gmail terdaftar, aktif normal, dan tidak terkena penguncian maupun suspend.
+          </p>
+        </div>
+      </div>
+
+      <div class="brutal-card-sm rounded-2xl bg-[#FDE68A] p-4 flex items-start gap-3 h-full">
+        <span class="w-9 h-9 rounded-xl bg-white border-2 border-zinc-900 flex items-center justify-center text-sm shrink-0">🟡</span>
+        <div>
+          <h3 class="font-black text-sm text-zinc-900">VERIFY (Verif HP)</h3>
+          <p class="text-xs text-zinc-800 mt-1 leading-relaxed">
+            Akun terdaftar, tetapi terkunci tantangan keamanan yang meminta verifikasi SMS / nomor telepon.
+          </p>
+        </div>
+      </div>
+
+      <div class="brutal-card-sm rounded-2xl bg-[#FCA5A5] p-4 flex items-start gap-3 h-full">
+        <span class="w-9 h-9 rounded-xl bg-white border-2 border-zinc-900 flex items-center justify-center text-sm shrink-0">🔴</span>
+        <div>
+          <h3 class="font-black text-sm text-zinc-900">DISABLED (Banned)</h3>
+          <p class="text-xs text-zinc-900 mt-1 leading-relaxed">
+            Akun telah dinonaktifkan atau di-<i>suspend</i> oleh Google sehingga tidak bisa dipakai login.
+          </p>
+        </div>
+      </div>
+
+      <div class="brutal-card-sm rounded-2xl bg-white p-4 flex items-start gap-3 h-full">
+        <span class="w-9 h-9 rounded-xl bg-zinc-200 border-2 border-zinc-900 flex items-center justify-center text-sm shrink-0">⚪</span>
+        <div>
+          <h3 class="font-black text-sm text-zinc-900">UNREGISTERED</h3>
+          <p class="text-xs text-zinc-600 mt-1 leading-relaxed">
+            Alamat Gmail belum pernah dibuat atau sudah dihapus permanen dari sistem Google.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (Dengan tombol kecil Mode Owner khusus Admin Sean) -->
+  <footer class="border-t-2 border-zinc-900 bg-white py-5 px-4 text-center text-xs font-mono font-semibold text-zinc-700 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+    <span>© <span id="year">2026</span> Sean Gmail Checker • Powered by <a href="https://disean.my.id" target="_blank" rel="noreferrer" class="underline font-bold text-zinc-900">disean.my.id</a></span>
+    <div class="flex items-center gap-2">
+      <a href="https://web.disean.my.id/" target="_blank" rel="noreferrer" class="px-3 py-1 rounded-lg bg-[#8BD3DD] border-2 border-zinc-900 text-zinc-900 font-bold">
+        Toko Aplikasi Premium
+      </a>
+      <button type="button" onclick="openOwnerModal()" id="btn-owner-footer" class="px-2.5 py-1 rounded-lg bg-[#f6f1e7] border-2 border-zinc-900 text-zinc-800 font-bold cursor-pointer">
+        🔒 Owner
+      </button>
+    </div>
+  </footer>
+
+  <!-- OWNER / VIP UNLIMITED MODAL (Tersembunyi untuk Sean sendiri) -->
+  <div id="owner-modal" class="hidden fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-label="Mode Owner Unlimited" class="w-full max-w-md rounded-2xl bg-[#f6f1e7] brutal-card overflow-hidden">
+      <div class="px-5 py-4 bg-[#FAAE2B] border-b-2 border-zinc-900 flex items-center justify-between">
+        <div>
+          <h3 class="font-black text-base text-zinc-900">🔒 Mode Owner (Unlimited Cek)</h3>
+          <p class="font-mono text-[11px] font-bold text-zinc-800">Bebas batas IP publik saat cek stok Sean Premium</p>
+        </div>
+        <button type="button" aria-label="Tutup" onclick="closeOwnerModal()" class="w-9 h-9 rounded-lg bg-white border-2 border-zinc-900 flex items-center justify-center font-black cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="submitOwnerLogin(event)" class="p-5 space-y-3.5">
+        <div id="owner-error" class="hidden p-2.5 rounded-xl bg-[#FCA5A5] border-2 border-zinc-900 text-xs font-bold text-zinc-900"></div>
+
+        <div>
+          <label for="inp-owner-pass" class="block font-mono text-[11px] font-bold text-zinc-800 mb-1">
+            PASSWORD ADMIN (`ADMIN_PASSWORD` DI VERCEL)
+          </label>
+          <input
+            id="inp-owner-pass"
+            type="password"
+            placeholder="Masukkan password admin..."
+            class="w-full px-3.5 py-2.5 rounded-xl brutal-input text-xs font-medium"
+          />
+        </div>
+
+        <div id="local-key-box" class="hidden">
+          <label for="inp-owner-temp-key" class="block font-mono text-[11px] font-bold text-zinc-800 mb-1">
+            API KEY SEMENTARA (KHUSUS TES LOKAL SEBELUM DEPLOY VERCEL)
+          </label>
+          <input
+            id="inp-owner-temp-key"
+            type="password"
+            placeholder="Opsional: X-Api-Key my.sonjj.com untuk tes lokal..."
+            class="w-full px-3.5 py-2.5 rounded-xl brutal-input font-mono text-xs font-medium"
+          />
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" id="btn-owner-logout" onclick="logoutOwner()" class="hidden brutal-btn bg-[#FCA5A5] px-3.5 py-2.5 rounded-xl text-xs font-black text-zinc-900 cursor-pointer">
+            Keluar Mode Owner
+          </button>
+          <button type="submit" class="ml-auto brutal-btn bg-[#A7F3D0] px-5 py-2.5 rounded-xl text-xs font-black text-zinc-900 cursor-pointer">
+            Aktifkan Unlimited ⚡
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 text-[#FAAE2B] border-2 border-white font-mono text-xs font-black shadow-lg opacity-0 pointer-events-none transition-all duration-200">
+    Berhasil disalin!
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const SS_OWNER_PASS = "sean_checker_owner_pass";
+    const SS_OWNER_TEMP_KEY = "sean_checker_owner_temp_key";
+
+    let allItems = [];
+    let currentTab = "all";
+    let showPasswords = false;
+    let stopRequested = false;
+    let isChecking = false;
+    let publicMaxPerRun = 15;
+    let ownerMaxPerRun = 500;
+    let serverConfig = { serverReady: false, hasAdminPassword: false };
+    let toastTimer = null;
+
+    function isOwnerActive() {
+      return Boolean(sessionStorage.getItem(SS_OWNER_PASS) || sessionStorage.getItem(SS_OWNER_TEMP_KEY));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "pointer-events-none");
+      el.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "pointer-events-none");
+        el.classList.remove("opacity-100");
+      }, 2400);
+    }
+
+    function showAlert(msg) {
+      const box = document.getElementById("alert-banner");
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+        return;
+      }
+      box.textContent = "⚠️ " + msg;
+      box.classList.remove("hidden");
+    }
+
+    function escHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateQuotaUI(quota) {
+      const pill = document.getElementById("quota-pill");
+      const sub = document.getElementById("batch-limit-subtitle");
+      const ownerBadge = document.getElementById("owner-badge");
+      const footerBtn = document.getElementById("btn-owner-footer");
+
+      if (isOwnerActive()) {
+        pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#A7F3D0] border-2 border-zinc-900 shadow-[2px_2px_0px_0px_#18181b] font-mono text-[10px] sm:text-[11px] font-black";
+        pill.textContent = `👑 Mode Owner Aktif • Unlimited (Maks. ${ownerMaxPerRun}/cek)`;
+        sub.textContent = `MODE OWNER • MAKS. ${ownerMaxPerRun} AKUN / CEK`;
+        ownerBadge.classList.remove("hidden");
+        footerBtn.textContent = "👑 Owner Aktif";
+        return;
+      }
+
+      ownerBadge.classList.add("hidden");
+      footerBtn.textContent = "🔒 Owner";
+      sub.textContent = `MAKS. ${publicMaxPerRun} AKUN / SEKALI CEK`;
+
+      if (quota && typeof quota.remaining === "number") {
+        pill.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-lg ${quota.remaining > 0 ? "bg-[#A7F3D0]" : "bg-[#FCA5A5]"} border-2 border-zinc-900 shadow-[2px_2px_0px_0px_#18181b] font-mono text-[10px] sm:text-[11px] font-black`;
+        pill.textContent = `⚡ Kuota Gratis: ${quota.remaining} / ${quota.limit} email jam ini`;
+      }
+    }
+
+    async function initPublicConfig() {
+      try {
+        const r = await fetch("/api/check");
+        if (r.ok) {
+          const data = await r.json();
+          serverConfig = data;
+          publicMaxPerRun = data.publicMaxPerRun || 15;
+          ownerMaxPerRun = data.ownerMaxPerRun || 500;
+          updateQuotaUI(data.quota);
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // MODAL OWNER / VIP
+    // ==========================================
+    function openOwnerModal() {
+      document.getElementById("owner-error").classList.add("hidden");
+      document.getElementById("inp-owner-pass").value = sessionStorage.getItem(SS_OWNER_PASS) || "";
+      document.getElementById("inp-owner-temp-key").value = sessionStorage.getItem(SS_OWNER_TEMP_KEY) || "";
+      document.getElementById("local-key-box").classList.toggle("hidden", Boolean(serverConfig.serverReady));
+      document.getElementById("btn-owner-logout").classList.toggle("hidden", !isOwnerActive());
+      document.getElementById("owner-modal").classList.remove("hidden");
+    }
+
+    function closeOwnerModal() {
+      document.getElementById("owner-modal").classList.add("hidden");
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeOwnerModal();
+    });
+
+    async function submitOwnerLogin(e) {
+      e.preventDefault();
+      const errBox = document.getElementById("owner-error");
+      errBox.classList.add("hidden");
+      const ownerPassword = document.getElementById("inp-owner-pass").value.trim();
+      const ownerTempKey = document.getElementById("inp-owner-temp-key").value.trim();
+
+      try {
+        const r = await fetch("/api/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "verify_owner", ownerPassword, ownerTempKey })
+        });
+        const data = await r.json();
+        if (!r.ok || !data.ok) {
+          errBox.textContent = "⚠️ " + (data.message || "Gagal mengaktifkan Mode Owner");
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if (ownerPassword) sessionStorage.setItem(SS_OWNER_PASS, ownerPassword);
+        if (ownerTempKey) sessionStorage.setItem(SS_OWNER_TEMP_KEY, ownerTempKey);
+        closeOwnerModal();
+        updateQuotaUI();
+        showToast("👑 Mode Owner Unlimited berhasil diaktifkan!");
+      } catch (err) {
+        errBox.textContent = "⚠️ Gagal menghubungi server";
+        errBox.classList.remove("hidden");
+      }
+    }
+
+    function logoutOwner() {
+      sessionStorage.removeItem(SS_OWNER_PASS);
+      sessionStorage.removeItem(SS_OWNER_TEMP_KEY);
+      closeOwnerModal();
+      initPublicConfig();
+      showToast("🔒 Keluar dari Mode Owner");
+    }
+
+    // ==========================================
+    // INPUT & VALIDASI LOKAL HEMAT KUOTA
+    // ==========================================
+    function updateLineCounter() {
+      const raw = document.getElementById("stock-input").value || "";
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      document.getElementById("line-counter").textContent = `${lines.length} Baris`;
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const content = String(e.target.result || "");
+        const inp = document.getElementById("stock-input");
+        inp.value = inp.value.trim() ? (inp.value.trim() + "\n" + content.trim()) : content.trim();
+        event.target.value = "";
+        updateLineCounter();
+        showToast(`📂 File "${file.name}" berhasil dimuat!`);
+      };
+      reader.readAsText(file);
+    }
+
+    function parseStockLine(rawLine) {
+      const trimmed = rawLine.trim();
+      const match = trimmed.match(/^([^\s:|;,\t]+)(?:\s*[:|;,\t]\s*(.*))?$/);
+      if (!match) return { raw: trimmed, email: trimmed.toLowerCase(), password: "", hasPassword: false };
+      const email = (match[1] || "").trim().toLowerCase();
+      const password = (match[2] || "").trim();
+      return { raw: trimmed, email, password, hasPassword: password.length > 0 };
+    }
+
+    function validateSyntax(email) {
+      if (!email || email.length > 254 || !email.includes("@")) return { ok: false, reason: "Format bukan alamat email" };
+      const parts = email.split("@");
+      if (parts.length !== 2) return { ok: false, reason: "Simbol @ lebih dari satu" };
+      const [local, domain] = parts;
+      if (!local || !domain || local.length > 64) return { ok: false, reason: "Username atau domain kosong" };
+      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain) || domain.includes("..")) return { ok: false, reason: "Format domain tidak valid" };
+      if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return { ok: false, reason: "Titik di awal/akhir atau titik ganda (..) tidak valid" };
+      if (domain === "gmail.com" || domain === "googlemail.com") {
+        const baseLocal = local.split("+")[0];
+        if (!/^[a-z0-9.]+$/.test(baseLocal)) return { ok: false, reason: "Gmail hanya mengizinkan huruf, angka, dan titik (.)" };
+        const cleanLen = baseLocal.replace(/\./g, "").length;
+        if (cleanLen < 6 || cleanLen > 30) return { ok: false, reason: `Panjang username Gmail ${cleanLen} karakter (wajib 6–30 karakter)` };
+      }
+      return { ok: true, local, domain };
+    }
+
+    function getCanonical(local, domain, foldAlias) {
+      if (foldAlias && (domain === "gmail.com" || domain === "googlemail.com")) {
+        return `${local.split("+")[0].replace(/\./g, "")}@gmail.com`;
+      }
+      return `${local}@${domain}`;
+    }
+
+    // ==========================================
+    // EKSEKUSI PENGECEKAN KE SERVER
+    // ==========================================
+    function stopBatchCheck() {
+      stopRequested = true;
+      showToast("⏹️ Menghentikan pengecekan...");
+    }
+
+    async function startBatchCheck() {
+      if (isChecking) return;
+      showAlert("");
+
+      const rawText = document.getElementById("stock-input").value || "";
+      let lines = rawText.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        showToast("⚠️ Masukkan minimal 1 alamat Gmail terlebih dahulu!");
+        document.getElementById("stock-input").focus();
+        return;
+      }
+
+      const maxAllowed = isOwnerActive() ? ownerMaxPerRun : publicMaxPerRun;
+      if (lines.length > maxAllowed) {
+        showAlert(`Batas maksimal pengecekan publik adalah ${maxAllowed} baris per sekali cek. Memproses ${maxAllowed} baris pertama secara otomatis.`);
+        lines = lines.slice(0, maxAllowed);
+      }
+
+      const foldAlias = document.getElementById("opt-gmail-alias").checked;
+      const seenExact = new Map();
+      const seenCanon = new Map();
+
+      allItems = lines.map((line, idx) => {
+        const parsed = parseStockLine(line);
+        const syn = validateSyntax(parsed.email);
+        if (!syn.ok) {
+          return { index: idx + 1, ...parsed, status: "skipped", label: "INVALID", provider: "Filter Lokal", detail: syn.reason };
+        }
+        const canon = getCanonical(syn.local, syn.domain, foldAlias);
+        if (seenExact.has(parsed.email)) {
+          return { index: idx + 1, ...parsed, status: "skipped", label: "DUPLIKAT", provider: "Filter Lokal", detail: `Duplikat persis dengan baris #${seenExact.get(parsed.email)}` };
+        }
+        if (seenCanon.has(canon)) {
+          const orig = seenCanon.get(canon);
+          return { index: idx + 1, ...parsed, status: "skipped", label: "ALIAS GMAIL", provider: "Filter Lokal", detail: `Inbox sama dengan baris #${orig.line} (${orig.email})` };
+        }
+        seenExact.set(parsed.email, idx + 1);
+        seenCanon.set(canon, { line: idx + 1, email: parsed.email });
+
+        return { index: idx + 1, ...parsed, status: "pending", label: "MENUNGGU...", provider: "Mengecek...", detail: "Sedang memeriksa status akun..." };
+      });
+
+      syncStatsAndTabs();
+      renderResults();
+
+      const queue = allItems.filter(i => i.status === "pending");
+      if (queue.length === 0) {
+        showToast("✅ Selesai disaring otomatis!");
+        return;
+      }
+
+      isChecking = true;
+      stopRequested = false;
+      const btnCheck = document.getElementById("btn-check");
+      const btnStop = document.getElementById("btn-stop");
+      const progWrap = document.getElementById("progress-wrap");
+      const progBar = document.getElementById("progress-bar");
+      const progPct = document.getElementById("progress-pct");
+      const summaryBadge = document.getElementById("check-summary-badge");
+
+      btnCheck.disabled = true;
+      btnStop.classList.remove("hidden");
+      btnStop.classList.add("inline-flex");
+      progWrap.classList.remove("hidden");
+      summaryBadge.classList.add("hidden");
+
+      const batchSize = 3;
+      let processed = 0;
+      const t0 = performance.now();
+
+      try {
+        for (let i = 0; i < queue.length; i += batchSize) {
+          if (stopRequested) break;
+          const slice = queue.slice(i, i + batchSize);
+          progPct.textContent = `${processed} / ${queue.length}`;
+          progBar.style.width = `${Math.round((processed / queue.length) * 100)}%`;
+
+          const res = await fetch("/api/check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              emails: slice.map(x => x.email),
+              ownerPassword: sessionStorage.getItem(SS_OWNER_PASS) || "",
+              ownerTempKey: sessionStorage.getItem(SS_OWNER_TEMP_KEY) || ""
+            })
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (data.quota) updateQuotaUI(data.quota);
+
+          if (!res.ok) {
+            showAlert(data.message || `Gagal mengecek status (HTTP ${res.status})`);
+            allItems.forEach((item) => {
+              if (item.status === "pending") {
+                item.status = "skipped";
+                item.label = "TERHENTI";
+                item.provider = "Info";
+                item.detail = data.message || "Dihentikan";
+              }
+            });
+            break;
+          }
+
+          const mapRes = data.results || {};
+          slice.forEach((item) => {
+            const r = mapRes[item.email];
+            if (r) {
+              item.status = r.status === "error" ? "skipped" : r.status;
+              item.label = r.label;
+              item.provider = r.provider || "Gmail";
+              item.detail = r.detail;
+            } else {
+              item.status = "skipped";
+              item.label = "LIMIT KUOTA";
+              item.provider = "Info";
+              item.detail = "Melewati sisa kuota gratis jam ini";
+            }
+          });
+
+          processed += slice.length;
+          progPct.textContent = `${processed} / ${queue.length}`;
+          progBar.style.width = `${Math.round((processed / queue.length) * 100)}%`;
+          syncStatsAndTabs();
+          renderResults();
+
+          if (data.warning) {
+            showAlert(data.warning);
+            break;
+          }
+        }
+
+        allItems.forEach((item) => {
+          if (item.status === "pending") {
+            item.status = "skipped";
+            item.label = "DIBATALKAN";
+            item.provider = "—";
+            item.detail = "Pengecekan dihentikan oleh pengguna";
+          }
+        });
+
+        const sec = ((performance.now() - t0) / 1000).toFixed(1);
+        summaryBadge.textContent = `⚡ ${sec} dtk • ${processed} akun dicek`;
+        summaryBadge.classList.remove("hidden");
+        syncStatsAndTabs();
+        renderResults();
+      } catch (err) {
+        showAlert("Koneksi internet terputus saat memeriksa: " + (err.message || ""));
+      } finally {
+        isChecking = false;
+        btnCheck.disabled = false;
+        btnStop.classList.add("hidden");
+        btnStop.classList.remove("inline-flex");
+        setTimeout(() => { progWrap.classList.add("hidden"); }, 600);
+      }
+    }
+
+    // ==========================================
+    // CONTOH HASIL SIMULASI
+    // ==========================================
+    function runDemoSimulation() {
+      showAlert("");
+      const demoRows = [
+        { raw: "seanprem.ready01@gmail.com:KopiMantap01!", status: "live", label: "LIVE", provider: "Gmail", detail: "Akun Gmail aktif & normal" },
+        { raw: "seanprem.ready02@gmail.com:KopiMantap02!", status: "live", label: "LIVE", provider: "Gmail", detail: "Akun Gmail aktif & normal" },
+        { raw: "crunchyroll.stok09@gmail.com:Anime2026#", status: "live", label: "LIVE", provider: "Gmail", detail: "Akun Gmail aktif & normal" },
+        { raw: "zoom.pro14h@outlook.com:ZoomPass99", status: "live", label: "LIVE", provider: "Microsoft", detail: "Akun aktif & normal" },
+        { raw: "stok.kenaverif01@gmail.com:PassVerif11", status: "verify", label: "VERIFY", provider: "Gmail", detail: "Akun hidup tetapi meminta verifikasi keamanan / No. HP" },
+        { raw: "stok.kenaverif02@gmail.com:PassVerif22", status: "verify", label: "VERIFY", provider: "Gmail", detail: "Akun hidup tetapi meminta verifikasi keamanan / No. HP" },
+        { raw: "akun.suspend88@gmail.com:BannedPass1", status: "disabled", label: "DISABLED", provider: "Gmail", detail: "Akun telah dinonaktifkan / ke-banned oleh Google" },
+        { raw: "akun.banned99@gmail.com:BannedPass2", status: "disabled", label: "DISABLED", provider: "Gmail", detail: "Akun telah dinonaktifkan / ke-banned oleh Google" },
+        { raw: "belumpernahdaftar99182@gmail.com", status: "unregistered", label: "UNREGISTERED", provider: "Gmail", detail: "Alamat email belum terdaftar di Google" },
+        { raw: "sean.prem.ready01@gmail.com:KopiMantap01!", status: "skipped", label: "ALIAS GMAIL", provider: "Filter Lokal", detail: "Inbox sama dengan baris #1 (seanprem.ready01@gmail.com)" },
+        { raw: "abc@gmail.com", status: "skipped", label: "INVALID", provider: "Filter Lokal", detail: "Panjang username Gmail 3 karakter (wajib 6–30 karakter)" }
+      ];
+
+      document.getElementById("stock-input").value = demoRows.map(d => d.raw).join("\n");
+      updateLineCounter();
+
+      allItems = demoRows.map((d, idx) => ({
+        index: idx + 1,
+        ...parseStockLine(d.raw),
+        status: d.status,
+        label: d.label,
+        provider: d.provider,
+        detail: d.detail
+      }));
+
+      const summaryBadge = document.getElementById("check-summary-badge");
+      summaryBadge.textContent = "🧪 Contoh Hasil";
+      summaryBadge.classList.remove("hidden");
+
+      currentTab = "all";
+      syncStatsAndTabs();
+      setTab("all");
+      showToast("🧪 Contoh hasil dimuat (4 Live, 2 Verify, 2 Disabled, 1 Unregistered)!");
+    }
+
+    function clearAll() {
+      if (isChecking) return;
+      showAlert("");
+      document.getElementById("stock-input").value = "";
+      document.getElementById("result-search").value = "";
+      document.getElementById("check-summary-badge").classList.add("hidden");
+      allItems = [];
+      currentTab = "all";
+      updateLineCounter();
+      syncStatsAndTabs();
+      setTab("all");
+    }
+
+    // ==========================================
+    // RENDER STATS, TABS, COPY & EXPORT
+    // ==========================================
+    function syncStatsAndTabs() {
+      const counts = {
+        all: allItems.length,
+        live: allItems.filter(i => i.status === "live").length,
+        verify: allItems.filter(i => i.status === "verify").length,
+        disabled: allItems.filter(i => i.status === "disabled").length,
+        unregistered: allItems.filter(i => i.status === "unregistered").length,
+        skipped: allItems.filter(i => i.status === "skipped").length
+      };
+
+      document.getElementById("stat-total").textContent = counts.all;
+      document.getElementById("stat-live").textContent = counts.live;
+      document.getElementById("stat-verify").textContent = counts.verify;
+      document.getElementById("stat-disabled").textContent = counts.disabled;
+      document.getElementById("stat-unregistered").textContent = counts.unregistered;
+      document.getElementById("stat-skipped").textContent = counts.skipped;
+
+      Object.keys(counts).forEach((k) => {
+        const el = document.getElementById(`tab-count-${k}`);
+        if (el) el.textContent = counts[k];
+      });
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-pill").forEach((btn) => {
+        const active = btn.getAttribute("data-tab") === tab;
+        btn.classList.toggle("bg-[#FAAE2B]", active);
+        btn.classList.toggle("font-black", active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("font-bold", !active);
+      });
+      renderResults();
+    }
+
+    function toggleShowPasswords() {
+      showPasswords = !showPasswords;
+      const btn = document.getElementById("btn-toggle-pass");
+      btn.classList.toggle("bg-[#FAAE2B]", showPasswords);
+      btn.classList.toggle("bg-white", !showPasswords);
+      renderResults();
+    }
+
+    function getFilteredItems() {
+      const q = (document.getElementById("result-search").value || "").trim().toLowerCase();
+      return allItems.filter((item) => {
+        if (currentTab !== "all" && item.status !== currentTab) return false;
+        if (q) {
+          const hay = `${item.email} ${item.label} ${item.provider} ${item.detail}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function badgeTheme(status) {
+      switch (status) {
+        case "live":
+          return { bg: "bg-[#A7F3D0]", icon: "🟢" };
+        case "verify":
+          return { bg: "bg-[#FDE68A]", icon: "🟡" };
+        case "disabled":
+          return { bg: "bg-[#FCA5A5]", icon: "🔴" };
+        case "unregistered":
+          return { bg: "bg-zinc-200", icon: "⚪" };
+        case "pending":
+          return { bg: "bg-[#8BD3DD]", icon: "⏳" };
+        default:
+          return { bg: "bg-[#C4B5FD]", icon: "🔁" };
+      }
+    }
+
+    function renderResults() {
+      const container = document.getElementById("results-container");
+      const titleEl = document.getElementById("result-header-title");
+
+      if (allItems.length === 0) {
+        titleEl.textContent = "📋 Hasil Pengecekan Akun (0 ditampilkan)";
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#f6f1e7] border-2 border-zinc-900 shadow-[3px_3px_0px_0px_#18181b] mx-auto flex items-center justify-center text-xl mb-3">
+              ⚡
+            </div>
+            <p class="font-black text-sm text-zinc-900">Belum Ada Akun yang Dicek</p>
+            <p class="text-xs text-zinc-600 mt-1 max-w-md mx-auto">
+              Tempel daftar alamat Gmail di kotak sebelah kiri lalu klik <b>⚡ Cek Status Gmail Sekarang</b>, atau klik <b>🧪 Contoh Hasil</b> di kanan atas.
+            </p>
+          </div>`;
+        return;
+      }
+
+      const list = getFilteredItems();
+      titleEl.textContent = `📋 Hasil Pengecekan Akun (${list.length} dari ${allItems.length} akun)`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4">
+            <p class="font-black text-sm text-zinc-900">Tidak ada akun di tab ini</p>
+            <p class="text-xs text-zinc-600 mt-1">Pilih tab status lain di atas untuk melihat akun lainnya.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item) => {
+        const th = badgeTheme(item.status);
+        const passHtml = item.hasPassword
+          ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#f6f1e7] border border-zinc-900 text-zinc-800">🔑 ${showPasswords ? escHtml(item.password) : "••••••••"}</span>`
+          : "";
+        const provHtml = item.provider
+          ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#8BD3DD]/60 border border-zinc-900 text-zinc-900">${escHtml(item.provider)}</span>`
+          : "";
+
+        return `
+          <div class="p-3 rounded-xl bg-white border-2 border-zinc-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-mono text-[10px] font-bold text-zinc-500">#${item.index}</span>
+                <span class="font-mono text-xs sm:text-sm font-black text-zinc-900 break-all">${escHtml(item.email)}</span>
+                ${passHtml}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${provHtml}
+                <span class="text-[11px] text-zinc-600">${escHtml(item.detail)}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <span class="font-mono text-[11px] font-black px-2.5 py-1 rounded-lg border-2 border-zinc-900 ${th.bg}">
+                ${th.icon} ${escHtml(item.label)}
+              </span>
+              <button
+                type="button"
+                onclick="copySingle(${item.index})"
+                title="Salin baris ini"
+                aria-label="Salin baris ${item.index}"
+                class="w-8 h-8 rounded-lg bg-[#f6f1e7] hover:bg-[#FAAE2B] border-2 border-zinc-900 flex items-center justify-center text-xs font-bold cursor-pointer"
+              >
+                📋
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function formatExportLine(item) {
+      const mode = document.getElementById("export-mode").value;
+      return mode === "email" ? item.email : item.raw;
+    }
+
+    function copySingle(idx) {
+      const hit = allItems.find(i => i.index === idx);
+      if (!hit) return;
+      navigator.clipboard.writeText(formatExportLine(hit));
+      showToast(`📋 Disalin: ${hit.email}`);
+    }
+
+    function copyByGroup(group) {
+      let list = [];
+      if (group === "live") {
+        list = allItems.filter(i => i.status === "live");
+      } else if (group === "bad") {
+        list = allItems.filter(i => i.status === "disabled" || i.status === "verify" || i.status === "unregistered");
+      } else {
+        list = getFilteredItems();
+      }
+      if (list.length === 0) {
+        showToast("⚠️ Tidak ada akun pada kategori tersebut!");
+        return;
+      }
+      navigator.clipboard.writeText(list.map(formatExportLine).join("\n"));
+      showToast(`✅ ${list.length} akun berhasil disalin!`);
+    }
+
+    function keepOnlyLiveInInput() {
+      const liveList = allItems.filter(i => i.status === "live");
+      if (liveList.length === 0) {
+        showToast("⚠️ Belum ada akun berstatus LIVE!");
+        return;
+      }
+      document.getElementById("stock-input").value = liveList.map(formatExportLine).join("\n");
+      updateLineCounter();
+      showToast(`✨ Kotak input dirapikan menjadi ${liveList.length} akun LIVE!`);
+    }
+
+    function downloadResults(ext) {
+      const list = getFilteredItems();
+      if (list.length === 0) {
+        showToast("⚠️ Tidak ada data untuk di-download!");
+        return;
+      }
+      let content = "";
+      let mime = "text/plain;charset=utf-8";
+      if (ext === "csv") {
+        mime = "text/csv;charset=utf-8";
+        const header = "No,Email,Password,Status,Provider,Keterangan";
+        const rows = list.map(i =>
+          [i.index, i.email, i.password, i.label, i.provider, i.detail]
+            .map(v => `"${String(v || "").replace(/"/g, '""')}"`)
+            .join(",")
+        );
+        content = [header, ...rows].join("\n");
+      } else {
+        content = list.map(formatExportLine).join("\n");
+      }
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sean-gmail-checker-${currentTab}-${new Date().toISOString().slice(0, 10)}.${ext}`;
+      a.click();
+    }
+
+    initPublicConfig();
+  </script>
+</body>
+</html>
